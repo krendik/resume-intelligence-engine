@@ -25,15 +25,26 @@ python -m unittest
 
 The audit reports extracted character count, a basic extraction warning and shared or missing terms for each line. Replace the sample paths with local files. Keep private documents outside this repository. Check reading order manually, especially for scanned PDFs, headers and tables.
 
-## How the assistant works
+## Monitoring and reporting
 
-- resume.json contains the public professional profile and seven labeled topics.
-- build.py trains a multinomial Naive Bayes classifier with Laplace smoothing. Run python build.py after editing the profile or template.html to regenerate index.html.
-- The browser ranks topics using unique known query tokens and equal priors. It displays curated answers and handles simple follow-ups using the last topic. Clear conversation resets the local history.
-- Job fit uses the same topic classifier. The Python audit uses literal word overlap. Neither method verifies seniority, handles all negations or predicts an employer’s screening decision.
+Open Monitoring lab. Select Mesa, Orchard or River, change the alert level and inject a six-minute spike. Each simulated minute includes TVOC, wind speed and wind direction. The stations are fictional. The Reports tab freezes the last hour and offers CSV, JSON and a printable summary.
 
-Questions and job descriptions are processed in the browser. The Python audit reads local files without network calls.
+Run the batch report with Python 3.10+ using the sample data or a CSV downloaded from Reports.
 
-## Optional browser tests
+```sh
+python reporting.py sample-monitoring.csv --threshold 5
+node test_engine.js
+```
 
-With Playwright for Python and Chromium installed, run python smoke.py to check responsive layout, downloads, sample answers and simulated alerts.
+Compare with sample-report.json. At 5 ppm the three stations have 4, 6 and 0 elevated windows respectively, forming two separate events overall. The report counts complete five-minute windows at or above the threshold, combines consecutive elevated windows and restarts after a gap. Missing minutes are measured between each station’s first and last observation. The Python report rejects duplicate timestamps and invalid TVOC values. It does not validate wind measurements. These are illustrative calculations, not a compliance determination.
+
+## How the assistant and job comparison work
+
+- engine.js maps curated synonyms to evidence topics. Try “third-party suppliers” for vendor coordination. The comparison flags selected credential and tenure phrases for manual verification. It does not estimate a screening probability.
+- app.js retrieves evidence locally and handles simple follow-ups. The fallback classifier uses seven labeled topics from resume.json with Laplace smoothing. If your browser offers the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api), you can enable on-device generation. The browser may first require a model download. Generated summaries can be wrong, so compare with the displayed source passages.
+- Questions and role descriptions remain in the page. No API key is required. Avoid putting private application files in the repository.
+- Run python build.py after editing template.html, engine.js, app.js or resume.json. The generated index.html includes all application code for offline use.
+
+## Browser tests
+
+With Playwright for Python and Chromium installed, run python smoke.py for responsive layout, downloads, sample answers and simulated alerts.
