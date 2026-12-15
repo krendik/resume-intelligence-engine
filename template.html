@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Michael Krenek • Technical portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px;background:#f6f5ee;color:#122f34;font:17px/1.55 system-ui}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b6c6c3;padding-bottom:18px}a{color:inherit}button,input,textarea{font:inherit;padding:10px 15px;border:1px solid #a7b7b1;border-radius:8px;background:white;color:inherit}button{cursor:pointer;font-size:15px}button:hover,button[aria-pressed=true],.go{background:#126551;color:white}nav{margin:20px 0;gap:6px}h1{font:normal clamp(42px,6vw,74px)/1.04 Georgia;letter-spacing:-.04em;margin:20px 0}h2{font:normal 34px Georgia;margin:12px 0}small,label{font: bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#186451}article,.dark{padding:clamp(18px,3vw,34px);border-radius:16px;background:white;margin:14px 0}.dark{background:#10383b;color:white}.dark small{color:#9be6c1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}strong{font:normal 40px Georgia;display:block;color:#a2f4c7}p{max-width:740px}details{padding:15px 0;border-bottom:1px solid #ccd5ce}summary{font-weight:bold;cursor:pointer}textarea,input{width:100%}input{flex:1;min-width:180px}canvas{width:100%;height:250px}footer{margin:30px 0;font-size:14px}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}section{padding-top:12px}
+</style>
+<header><b>MK &nbsp; / &nbsp; Michael Krenek</b><div class=row><a id=link>LinkedIn ↗</a><button id=download>Résumé ↓ JSON</button></div></header>
+<nav><button>Work</button><button>Ask about Michael</button><button>Job fit</button><button>Monitoring lab</button></nav>
+<section><small>Palisade, Colorado &nbsp; / &nbsp; Technical operations</small>
+<h1>I build tools for people<br>who work in the field.</h1>
+<p>At Field Geo Services, I connect field crews, manufacturers and developers. My work ranges from bringing an emissions monitor to market to automating the reports that follow each deployment.</p>
+<div class=grid><div class=dark><small>01 / Python automation</small><strong>Under 1 hour</strong>Monthly report preparation previously took two to three days.</div><div class=dark><small>02 / Business systems</small><strong>75% less time</strong>Daily drilling operations tracking went from two hours to 30 minutes.</div></div>
+<article><small>03 / Product delivery</small><h2>Air Guardian</h2><p id=ag></p><button class=go id=lab>Try the synthetic monitoring demo →</button></article>
+<h2>Experience</h2><div id=historyList></div><p id=edu></p></section>
+<section hidden><small>Local machine learning / Résumé Q&A</small><h2>Ask about Michael’s work</h2><p>Ask a question, then try “Tell me more.” This local assistant matches topics to résumé evidence and remembers the last topic. Newest replies appear first.</p>
+<form class=row><input aria-label=Question maxlength=500 placeholder="How did Michael use Python?" required><button class=go>Ask</button></form><p class=row id=samples></p><article aria-live=polite id=answer style="white-space:pre-wrap;overflow-wrap:anywhere">Choose a question or type your own.</article><button id=clear>Clear conversation</button></section>
+<section hidden><small>Role comparison / Private to this tab</small><h2>What does the résumé support?</h2><p>Paste one requirement per line. Review the suggested evidence for scope, seniority and years. Matches reflect shared terms only.</p>
+<label for=job>Requirements · editable example</label><textarea id=job rows=6>Automate regulatory reporting with Python
+Coordinate hardware and software vendors
+Build Power Apps workflows
+PMP certification required</textarea><button class=go id=compare>Compare requirements</button> <button id=save>Save analysis</button><pre id=results aria-live=polite></pre></section>
+<section hidden><small>Simulation / Synthetic data only</small><h2>Environmental monitoring lab</h2><p>Each second advances one simulated minute. Inject a six-minute spike and watch the five-minute average cross the illustrative 5 ppm threshold, then recover.</p>
+<div class=dark><small>TVOC · last 60 simulated minutes · ppm</small><div class=grid><div>Current<strong id=current></strong></div><div>Five-minute mean<strong id=mean></strong></div></div><canvas aria-label="TVOC trend with dashed threshold"></canvas><div id=statusLine></div></div>
+<div class=row><button class=go id=spike>Inject spike</button><button id=pause>Pause</button><button id=reset>Reset</button><button id=csv>Export CSV</button></div><p>Illustrative simulation for exploring alert behavior. No connection to field equipment or regulatory systems.</p></section>
+<footer>Michael Krenek · <a href="https://github.com/krendik/resume-intelligence-engine">View code on GitHub ↗</a></footer>
+<script>
+const [profile,weights]=PROFILE_DATA, $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], rows=profile.evidence
+function save(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#link').href=profile.linkedin
+$('#download').onclick=()=>save('resume.json',JSON.stringify(profile,null,2))
+$('#ag').textContent=rows[2].answer.replace('Michael','I').replace('He wrote','I wrote').replace('he coordinated','I coordinated')
+$('#edu').textContent=profile.education
+profile.work.forEach(([company,title,date],i)=>{let d=document.createElement('details'),s=document.createElement('summary');s.textContent=title+' · '+date;d.append(s,company+(i===0?' — '+rows[1].answer:''));$('#historyList').append(d)})
+let active=0
+function show(i){active=i;all('section').forEach((s,j)=>s.hidden=i!==j);all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(i===3)draw()}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));$('#lab').onclick=()=>{show(3);scrollTo(0,0)};show(0)
+function rank(q){
+ let words=[...new Set(q.toLowerCase().match(/[a-z0-9]+/g))].filter(w=>Object.hasOwn(weights[0],w))
+ return weights.map((model,i)=>({i,score:words.reduce((v,w)=>v+model[w],0),terms:words.filter(w=>rows[i].topics.split(' ').includes(w))})).filter(r=>r.terms.length).sort((a,b)=>b.score-a.score)
+}
+let last,turns=[]
+function reply(q){
+ const follow=/\b(more|that|it|then|result|outcome|impact|saved|savings|how much)\b/i.test(q)
+ const matches=rank(q), next=matches.find(m=>m.terms.some(t=>!['impact','saved','savings'].includes(t)))
+ let i=follow&&last!=null&&!next?last:matches[0]?.i
+ if(/\b(pmp|certified|certification|salary|compensation)\b/i.test(q))return 'The profile does not confirm that information.'
+ if(i==null)return 'No matching résumé evidence. Try asking about field deployments, reporting or leadership.'
+ const extra=['The monthly process went from several days to under an hour. Michael also tested corrections and coordinated deadlines during the 2025 reporting update.','The database saved about 90 minutes per day. That’s a 75% reduction in tracking time.','After the 2024 release, Michael coordinated the 2025 reporting work and used Python to reduce monthly preparation to under an hour.','The work included checking sensor data quality and resolving firmware issues before deployment.','The five to ten people included mentees. The profile doesn’t specify a direct-report count.','For example, he used Python for environmental reporting and Power Apps for distributed field workflows.','His earlier roles included sports reporting at KTCK and broadcast journalism at 1340 The Team.']
+ let a=i===last&&follow?extra[i]:rows[i].answer
+ last=i
+ return rows[i].title+' • '+a
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const input=$('input'),q=input.value.trim()
+ if(!q)return
+ turns.unshift('You — '+q+'\n'+reply(q))
+ $('#answer').textContent=turns.join('\n\n')
+ input.value=''
+}
+$('#clear').onclick=()=>{turns=[];last=undefined;$('#answer').textContent='Choose a question or type your own.'}
+for(let q of ['How did he use Python?','What was his role in Air Guardian?','How did he manage vendors?']){let b=document.createElement('button');b.textContent=q;b.onclick=()=>{$('input').value=q;$('form').requestSubmit()};$('#samples').append(b)}
+function compare(){
+let out=$('#job').value.split(/\n/).map(s=>s.trim()).filter(Boolean).map((s,i)=>{
+let r=rank(s)[0];return (i+1)+'. '+s+'\n'+(r?'Review • '+r.terms.join(', ')+'\n'+rows[r.i].answer:'No topic match. Verify separately.')})
+return $('#results').textContent=out.join('\n\n')||'Enter a requirement.'}
+$('#compare').onclick=compare;$('#save').onclick=()=>save('comparison.txt','Michael Krenek • Topic matches only. Verify each requirement.\n\n'+compare());compare()
+let data,t,left,paused
+function step(){t++;data.push([t,+(1.6+.45*Math.sin(t*.52)+.25*Math.cos(t*1.2)+(left?7:0)).toFixed(2)]);if(left)left--;if(data.length>60)data.shift()}
+function reset(){data=[];t=0;left=0;paused=false;$('#pause').textContent='Pause';for(let i=0;i<60;i++)step();draw()}
+function draw(){
+let c=$('canvas'),ctx=c.getContext('2d'),w=c.width=c.clientWidth*2;c.height=500
+let avg=data.slice(-5).reduce((a,b)=>a+b[1],0)/5
+$('#current').textContent=data.at(-1)[1].toFixed(2);$('#mean').textContent=avg.toFixed(2)
+$('#statusLine').textContent='Minute '+t+' • '+(avg>=5?'ALERT — average at or above 5 ppm':'Average below 5 ppm')+(paused?' • Paused':'')
+ctx.font='24px monospace';ctx.fillStyle='#eee'
+for(let y of [0,5,10]){ctx.fillText(y,2,465-y*42);ctx.strokeStyle=y===5?'#ffb985':'#396063';ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(44,456-y*42);ctx.lineTo(w,456-y*42);ctx.stroke()}
+ctx.setLineDash([]);ctx.strokeStyle='#95f2c2';ctx.lineWidth=5;ctx.beginPath();data.forEach((d,i)=>ctx.lineTo(44+i*(w-48)/59,456-d[1]*42));ctx.stroke()}
+$('#spike').onclick=()=>{left=6;step();draw()};$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Resume':'Pause';draw()};$('#reset').onclick=reset;$('#csv').onclick=()=>save('simulation.csv','minute,tvoc_ppm\n'+data.join('\n'));reset();window.onresize=draw;setInterval(()=>{if(active===3&&!paused){step();draw()}},1000)
+</script></html>

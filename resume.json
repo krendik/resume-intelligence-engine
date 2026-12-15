@@ -1,0 +1,22 @@
+{
+ "name":"Michael Krenek","location":"Palisade, Colorado","linkedin":"https://www.linkedin.com/in/michael-k-9aa8a310",
+ "education":"Texas A&M University–Commerce • Bachelor’s degree in Radio/Television, December 2008",
+ "work":[
+ ["Field Geo Services","Technical Operations and Innovation Manager","2019–present"],
+ ["Field Geo Services","Business Development Manager (concurrent)","2023–present"],
+ ["Field Geo Services","Technical Support Analyst","2017–2019"],
+ ["Baddest Squirrel Productions","Digital Media Specialist","Jul 2015–Feb 2017"],
+ ["1340 The Team","Broadcast Journalist","Sep 2012–Jun 2015"],
+ ["Sportsradio 1310 The Ticket","Sports Anchor/Reporter","Aug 2009–Aug 2012"],
+ ["Kaplan Test Prep and Admissions","Center Manager","May 2005–Jan 2007"],
+ ["WNFB Mix 94.3","Air Talent","Mar 2003–Nov 2004"]],
+ "skills":["Python","SQL","Microsoft Access","Power Apps","Power BI","Excel","SharePoint","Teams","AWS data services","TIBCO Spotfire"],
+ "evidence":[
+ {"title":"Regulatory reporting","topics":"python python reports reporting automation automate automated regulatory compliance monthly time savings saved impact efficiency scripting","answer":"Michael automated monthly environmental report preparation with Python. The work took two to three days before automation and less than an hour afterward. He also tracked beta releases, tested corrections and coordinated reporting deadlines."},
+ {"title":"Operations database","topics":"database database tracking drilling operations systems workflows power apps data centralized efficiency daily business process improvement","answer":"Michael designed and implemented the FGS HQ database. Centralizing daily drilling operations tracking reduced the work from about two hours to 30 minutes. He also built Power Apps workflows for distributed teams."},
+ {"title":"Air Guardian","topics":"air guardian product product launch roadmap monitoring environmental emissions development hardware software deployment customers implementation MVP releases lifecycle sensors","answer":"Michael helped bring Air Guardian to market, supporting field deployments in 2021. He wrote the 2024 roadmap, prioritized sensor testing and dashboard features, and supported the December 2024 software release. In 2025 he coordinated reporting improvements."},
+ {"title":"Partner coordination","topics":"vendors vendor manage managing partners manufacturers stakeholders contracts agreements firmware testing quality coordination cross functional","answer":"Michael managed technology vendors and service agreements. He worked with manufacturers and software partners to address firmware and sensor issues and check data quality before deployment."},
+ {"title":"Team leadership","topics":"leadership people teams supervision supervise mentor mentoring management reports direct employees size training","answer":"Michael supported approximately five to ten employees through a combination of supervision and mentoring. He wrote operating procedures and helped field teams adopt new systems. The range includes mentees."},
+ {"title":"Technical tools","topics":"skills tools stack technologies languages sql aws excel access sharepoint spotfire power bi infrastructure dashboards","answer":"Michael lists Python, SQL, Microsoft Access, Power Apps, Power BI, Excel, SharePoint, Teams, AWS data services and TIBCO Spotfire. His projects include dashboard development and office IT infrastructure."},
+ {"title":"Communications","topics":"radio broadcasting journalism media previous earlier career communication education degree college university school background","answer":"Michael earned a bachelor’s degree in Radio/Television at Texas A&M University–Commerce in 2008. Before joining Field Geo Services, he worked in sports broadcasting, journalism and digital media."}]
+}
